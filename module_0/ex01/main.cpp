@@ -1,61 +1,75 @@
+#include "Contact.hpp"
+#include "PhoneBook.hpp"
+#include <cctype>
 #include <iostream>
 #include <string>
-#include "PhoneBook.hpp"
 
-static bool	readField(const std::string &label, std::string &value)
+static bool	isBlank(const std::string &str)
+{
+	for (std::string::size_type i = 0; i < str.length(); ++i)
+	{
+		if (!std::isspace(static_cast<unsigned char>(str[i])))
+			return (false);
+	}
+	return (true);
+}
+
+static bool	promptField(const std::string &label, std::string &out)
 {
 	while (true)
 	{
-		std::cout << label << ": ";
-		if (!std::getline(std::cin, value))
+		std::cout << label;
+		if (!std::getline(std::cin, out))
 			return (false);
-		if (!value.empty())
+		if (!isBlank(out))
 			return (true);
-		std::cout << "This field cannot be empty." << std::endl;
+		std::cout << "Field cannot be empty." << std::endl;
 	}
 }
 
-static bool	readContact(Contact &contact)
+static bool	fillNewContact(Contact &newContact)
 {
-	std::string value;
+	std::string	tmp;
 
-	if (!readField("First name", value))
+	if (!promptField("First name: ", tmp))
 		return (false);
-	contact.setFirstName(value);
-	if (!readField("Last name", value))
+	newContact.setFirstName(tmp);
+	if (!promptField("Last name: ", tmp))
 		return (false);
-	contact.setLastName(value);
-	if (!readField("Nickname", value))
+	newContact.setLastName(tmp);
+	if (!promptField("Nickname: ", tmp))
 		return (false);
-	contact.setNickname(value);
-	if (!readField("Phone number", value))
+	newContact.setNickname(tmp);
+	if (!promptField("Phone number: ", tmp))
 		return (false);
-	contact.setPhoneNumber(value);
-	if (!readField("Darkest secret", value))
+	newContact.setPhoneNumber(tmp);
+	if (!promptField("Darkest secret: ", tmp))
 		return (false);
-	contact.setDarkestSecret(value);
+	newContact.setDarkestSecret(tmp);
 	return (true);
 }
 
 int	main(void)
 {
-	PhoneBook	phonebook;
-	std::string	command;
+	PhoneBook	redBook;
+	std::string	cmd;
 
-	while (1)
+	while (true)
 	{
 		std::cout << "Enter a command (ADD / SEARCH / EXIT): ";
-		if (!std::getline(std::cin, command))
+		if (!std::getline(std::cin, cmd))
 			break ;
-		if (command == "ADD")
+		if (cmd == "ADD")
 		{
-			Contact contact;
-			if (readContact(contact))
-				phonebook.addContact(contact);
+			Contact	newContact;
+
+			if (!fillNewContact(newContact))
+				break ;
+			redBook.addContact(newContact);
 		}
-		else if (command == "SEARCH")
-			phonebook.searchContact();
-		else if (command == "EXIT")
+		else if (cmd == "SEARCH")
+			redBook.searchPhoneBook();
+		else if (cmd == "EXIT")
 			break ;
 	}
 	return (0);
