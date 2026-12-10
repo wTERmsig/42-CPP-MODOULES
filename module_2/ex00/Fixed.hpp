@@ -19,3 +19,8 @@ class Fixed
 };
 
 #endif
+
+// - Destructor
+// - copy destructor
+// - assignment overload
+// - constructor
