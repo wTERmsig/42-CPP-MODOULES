@@ -1,0 +1,80 @@
+#include <iostream>
+#include <string>
+#include <list>
+#include "MutantStack.hpp"
+
+static void	testMutantStack(void)
+{
+	MutantStack<int>	mstack;
+
+	mstack.push(5);
+	mstack.push(17);
+	std::cout << mstack.top() << std::endl;
+	mstack.pop();
+	std::cout << mstack.size() << std::endl;
+	mstack.push(3);
+	mstack.push(5);
+	mstack.push(737);
+	mstack.push(0);
+
+	MutantStack<int>::iterator	it = mstack.begin();
+	MutantStack<int>::iterator	ite = mstack.end();
+	++it;
+	--it;
+	while (it != ite)
+	{
+		std::cout << *it << std::endl;
+		++it;
+	}
+	std::stack<int>	s(mstack);
+}
+
+// same steps with a list: the output must be the same
+static void	testList(void)
+{
+	std::list<int>	lst;
+
+	lst.push_back(5);
+	lst.push_back(17);
+	std::cout << lst.back() << std::endl;
+	lst.pop_back();
+	std::cout << lst.size() << std::endl;
+	lst.push_back(3);
+	lst.push_back(5);
+	lst.push_back(737);
+	lst.push_back(0);
+
+	std::list<int>::iterator	it = lst.begin();
+	std::list<int>::iterator	ite = lst.end();
+	++it;
+	--it;
+	while (it != ite)
+	{
+		std::cout << *it << std::endl;
+		++it;
+	}
+}
+
+int	main(void)
+{
+	std::cout << "--- MutantStack ---" << std::endl;
+	testMutantStack();
+	std::cout << std::endl << "--- list (must be the same) ---" << std::endl;
+	testList();
+
+	std::cout << std::endl << "--- copy ---" << std::endl;
+	MutantStack<std::string>	words;
+	words.push("hello");
+	words.push("world");
+	MutantStack<std::string>	copy(words);
+	copy.push("42");
+	*copy.begin() = "changed";
+	std::cout << "words:";
+	for (MutantStack<std::string>::iterator it = words.begin(); it != words.end(); ++it)
+		std::cout << " " << *it;
+	std::cout << std::endl << "copy: ";
+	for (MutantStack<std::string>::iterator it = copy.begin(); it != copy.end(); ++it)
+		std::cout << " " << *it;
+	std::cout << std::endl;
+	return (0);
+}

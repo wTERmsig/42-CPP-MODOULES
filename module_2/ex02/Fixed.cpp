@@ -109,7 +109,7 @@ Fixed	Fixed::operator*(const Fixed &other) const
 Fixed	Fixed::operator/(const Fixed &other) const
 {
 	Fixed	result;
-	long	raw = (static_cast<long>(_value) << _fractionalBits) / other._value;
+	long	raw = (static_cast<long>(_value) * (1 << _fractionalBits)) / other._value;
 
 	result.setRawBits(static_cast<int>(raw));
 	return (result);

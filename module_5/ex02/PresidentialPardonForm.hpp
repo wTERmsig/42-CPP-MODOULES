@@ -1,0 +1,21 @@
+#ifndef PRESIDENTIALPARDONFORM_HPP
+# define PRESIDENTIALPARDONFORM_HPP
+# include <string>
+# include "AForm.hpp"
+
+class PresidentialPardonForm : public AForm
+{
+	private :
+		std::string _target;
+
+		void action() const;
+
+	public :
+		PresidentialPardonForm(void);
+		PresidentialPardonForm(const std::string &target);
+		PresidentialPardonForm(const PresidentialPardonForm &other);
+		PresidentialPardonForm &operator=(const PresidentialPardonForm &other);
+		~PresidentialPardonForm(void);
+};
+
+#endif

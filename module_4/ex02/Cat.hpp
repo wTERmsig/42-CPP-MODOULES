@@ -14,7 +14,7 @@ class Cat : public AAnimal
 		Cat &operator=(const Cat &other);
 		~Cat(void);
 
-		void makeSound() const;
+		// void makeSound() const;
 		Brain *getBrain() const;
 };
 
